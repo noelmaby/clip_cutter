@@ -1,4 +1,4 @@
-const BASE = "https://clip-cutter-backend.onrender.com";
+const BASE = import.meta.env.VITE_API_URL || "";
 export const abs = (u) => (u && u.startsWith("/") ? BASE + u : u);
 
 async function req(path, opts = {}) {
