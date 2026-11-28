@@ -39,7 +39,7 @@ def _friendly(msg: str) -> PipelineError:
 
 
 def _opts(**extra) -> dict:
-    o = {"quiet": True, "no_warnings": True, "noplaylist": True}
+    o = {"quiet": False, "no_warnings": False, "noplaylist": True, "verbose": True}
     if YTDLP_COOKIES_FILE:
         writable_cookie_file = Path("/tmp/yt-dlp-cookies.txt")
         shutil.copyfile(YTDLP_COOKIES_FILE, writable_cookie_file)
