@@ -16,7 +16,7 @@ MAX_VIDEO_MINUTES = int(os.getenv("MAX_VIDEO_MINUTES", "240"))
 MAX_CLIP_MINUTES = int(os.getenv("MAX_CLIP_MINUTES", "30"))
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "2048"))
 MAX_VIDEO_HEIGHT = int(os.getenv("MAX_VIDEO_HEIGHT", "720"))
-CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,https://clip-cutter-frontend.onrender.com").split(",") if o.strip()]
 YTDLP_COOKIES_FILE = os.getenv("YTDLP_COOKIES_FILE") or None
 
 
