@@ -1,0 +1,12 @@
+# Optional infrastructure for production-style runs (PostgreSQL + Redis for Celery).
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: clipmind, POSTGRES_PASSWORD: clipmind, POSTGRES_DB: clipmind }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+volumes:
+  pgdata:
