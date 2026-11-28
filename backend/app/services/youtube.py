@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+import shutil
 from typing import Callable
 
 from ..config import MAX_VIDEO_HEIGHT, YTDLP_COOKIES_FILE
@@ -40,7 +41,9 @@ def _friendly(msg: str) -> PipelineError:
 def _opts(**extra) -> dict:
     o = {"quiet": True, "no_warnings": True, "noplaylist": True}
     if YTDLP_COOKIES_FILE:
-        o["cookiefile"] = YTDLP_COOKIES_FILE
+        writable_cookie_file = Path("/tmp/yt-dlp-cookies.txt")
+        shutil.copyfile(YTDLP_COOKIES_FILE, writable_cookie_file)
+        o["cookiefile"] = str(writable_cookie_file)
     o.update(extra)
     return o
 
